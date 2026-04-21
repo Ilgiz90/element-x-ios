@@ -36,6 +36,8 @@ struct SettingsScreen: View {
             if context.viewState.showDeveloperOptions {
                 developerOptionsSection
             }
+
+            bugReportPreflightSection
         }
         .compoundList()
         .navigationTitle(L10n.commonSettings)
@@ -167,7 +169,7 @@ struct SettingsScreen: View {
                         })
                         .accessibilityIdentifier(A11yIdentifiers.settingsScreen.reportBug)
             }
-            
+
             if context.viewState.showAnalyticsSettings {
                 ListRow(label: .default(title: L10n.commonAnalytics,
                                         icon: \.chart),
@@ -249,6 +251,17 @@ struct SettingsScreen: View {
     private var securitySectionBadge: some View {
         if context.viewState.showSecuritySectionBadge {
             BadgeView(size: 10)
+        }
+    }
+
+    private var bugReportPreflightSection: some View {
+        Section {
+            ListRow(label: .default(title: BugReportPreflightStrings.settingsEntry,
+                                    icon: \.helpSolid),
+                    kind: .navigationLink {
+                        context.send(viewAction: .bugReportPreflight)
+                    })
+                    .accessibilityIdentifier(A11yIdentifiers.settingsScreen.bugReportPreflight)
         }
     }
 }

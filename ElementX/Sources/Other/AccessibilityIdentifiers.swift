@@ -50,7 +50,8 @@ enum A11yIdentifiers {
     static let spaceAddRoomsScreen = SpaceAddRoomsScreen()
     static let spaceSettingsScreen = SpaceSettingsScreen()
     static let linkNewDeviceScreen = LinkNewDeviceScreen()
-    
+    static let bugReportPreflightScreen = BugReportPreflightScreen()
+
     struct AlertInfo {
         let primaryButton = "alert_info-primary_button"
         let secondaryButton = "alert_info-secondary_button"
@@ -256,6 +257,7 @@ enum A11yIdentifiers {
         let advancedSettings = "settings_advanced-settings"
         let developerOptions = "settings_developer-options"
         let logout = "settings-logout"
+        let bugReportPreflight = "settings-bug_report_preflight"
     }
     
     struct SoftLogoutScreen {
@@ -349,5 +351,16 @@ enum A11yIdentifiers {
         let cancel = "link_new_device_screen-cancel"
         let mobileDevice = "link_new_device_screen-mobile_device"
         let desktopComputer = "link_new_device_screen-desktop_computer"
+    }
+
+    struct BugReportPreflightScreen {
+        let summary = "bug_report_preflight-summary"
+        let steps = "bug_report_preflight-steps"
+        let expected = "bug_report_preflight-expected"
+        let actual = "bug_report_preflight-actual"
+        let redactToggle = "bug_report_preflight-redact_toggle"
+        let copy = "bug_report_preflight-copy"
+        let share = "bug_report_preflight-share"
+        let diagnostics = "bug_report_preflight-diagnostics"
     }
 }

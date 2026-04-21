@@ -6620,6 +6620,77 @@ class ComposerDraftServiceMock: ComposerDraftServiceProtocol, @unchecked Sendabl
         }
     }
 }
+class DiagnosticsProvidingMock: DiagnosticsProviding, @unchecked Sendable {
+
+    //MARK: - makeDiagnostics
+
+    var makeDiagnosticsThrowableError: Error?
+    var makeDiagnosticsUnderlyingCallsCount = 0
+    var makeDiagnosticsCallsCount: Int {
+        get {
+            if Thread.isMainThread {
+                return makeDiagnosticsUnderlyingCallsCount
+            } else {
+                var returnValue: Int? = nil
+                DispatchQueue.main.sync {
+                    returnValue = makeDiagnosticsUnderlyingCallsCount
+                }
+
+                return returnValue!
+            }
+        }
+        set {
+            if Thread.isMainThread {
+                makeDiagnosticsUnderlyingCallsCount = newValue
+            } else {
+                DispatchQueue.main.sync {
+                    makeDiagnosticsUnderlyingCallsCount = newValue
+                }
+            }
+        }
+    }
+    var makeDiagnosticsCalled: Bool {
+        return makeDiagnosticsCallsCount > 0
+    }
+
+    var makeDiagnosticsUnderlyingReturnValue: Diagnostics!
+    var makeDiagnosticsReturnValue: Diagnostics! {
+        get {
+            if Thread.isMainThread {
+                return makeDiagnosticsUnderlyingReturnValue
+            } else {
+                var returnValue: Diagnostics? = nil
+                DispatchQueue.main.sync {
+                    returnValue = makeDiagnosticsUnderlyingReturnValue
+                }
+
+                return returnValue!
+            }
+        }
+        set {
+            if Thread.isMainThread {
+                makeDiagnosticsUnderlyingReturnValue = newValue
+            } else {
+                DispatchQueue.main.sync {
+                    makeDiagnosticsUnderlyingReturnValue = newValue
+                }
+            }
+        }
+    }
+    var makeDiagnosticsClosure: (() async throws -> Diagnostics)?
+
+    func makeDiagnostics() async throws -> Diagnostics {
+        if let error = makeDiagnosticsThrowableError {
+            throw error
+        }
+        makeDiagnosticsCallsCount += 1
+        if let makeDiagnosticsClosure = makeDiagnosticsClosure {
+            return try await makeDiagnosticsClosure()
+        } else {
+            return makeDiagnosticsReturnValue
+        }
+    }
+}
 class ElementCallServiceMock: ElementCallServiceProtocol, @unchecked Sendable {
     var actions: AnyPublisher<ElementCallServiceAction, Never> {
         get { return underlyingActions }
@@ -17350,6 +17421,73 @@ class SecureBackupControllerMock: SecureBackupControllerProtocol, @unchecked Sen
             return await waitForKeyBackupUploadUploadStateSubjectClosure(uploadStateSubject)
         } else {
             return waitForKeyBackupUploadUploadStateSubjectReturnValue
+        }
+    }
+}
+class SessionInfoProvidingMock: SessionInfoProviding, @unchecked Sendable {
+
+    //MARK: - makeSessionInfo
+
+    var makeSessionInfoUnderlyingCallsCount = 0
+    var makeSessionInfoCallsCount: Int {
+        get {
+            if Thread.isMainThread {
+                return makeSessionInfoUnderlyingCallsCount
+            } else {
+                var returnValue: Int? = nil
+                DispatchQueue.main.sync {
+                    returnValue = makeSessionInfoUnderlyingCallsCount
+                }
+
+                return returnValue!
+            }
+        }
+        set {
+            if Thread.isMainThread {
+                makeSessionInfoUnderlyingCallsCount = newValue
+            } else {
+                DispatchQueue.main.sync {
+                    makeSessionInfoUnderlyingCallsCount = newValue
+                }
+            }
+        }
+    }
+    var makeSessionInfoCalled: Bool {
+        return makeSessionInfoCallsCount > 0
+    }
+
+    var makeSessionInfoUnderlyingReturnValue: Diagnostics.Session?
+    var makeSessionInfoReturnValue: Diagnostics.Session? {
+        get {
+            if Thread.isMainThread {
+                return makeSessionInfoUnderlyingReturnValue
+            } else {
+                var returnValue: Diagnostics.Session?? = nil
+                DispatchQueue.main.sync {
+                    returnValue = makeSessionInfoUnderlyingReturnValue
+                }
+
+                return returnValue!
+            }
+        }
+        set {
+            if Thread.isMainThread {
+                makeSessionInfoUnderlyingReturnValue = newValue
+            } else {
+                DispatchQueue.main.sync {
+                    makeSessionInfoUnderlyingReturnValue = newValue
+                }
+            }
+        }
+    }
+    var makeSessionInfoClosure: (() async -> Diagnostics.Session?)?
+
+    func makeSessionInfo() async -> Diagnostics.Session? {
+        makeSessionInfoCallsCount += 1
+        if let makeSessionInfoClosure = makeSessionInfoClosure {
+            return await makeSessionInfoClosure()
+        } else {
+            return makeSessionInfoReturnValue
         }
     }
 }
