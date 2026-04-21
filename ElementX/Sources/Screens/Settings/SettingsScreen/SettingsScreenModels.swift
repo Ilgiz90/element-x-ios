@@ -26,6 +26,7 @@ enum SettingsScreenViewModelAction: Equatable {
     case developerOptions
     case logout
     case deactivateAccount
+    case bugReportPreflight
 }
 
 enum SettingsScreenSecuritySectionMode {
@@ -76,4 +77,5 @@ enum SettingsScreenViewAction {
     case labs
     case logout
     case deactivateAccount
+    case bugReportPreflight
 }

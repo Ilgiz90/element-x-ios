@@ -32,6 +32,7 @@ enum SettingsScreenCoordinatorAction {
     case labs
     case developerOptions
     case deactivateAccount
+    case bugReportPreflight
 }
 
 final class SettingsScreenCoordinator: CoordinatorProtocol {
@@ -88,6 +89,8 @@ final class SettingsScreenCoordinator: CoordinatorProtocol {
                     actionsSubject.send(.logout)
                 case .deactivateAccount:
                     actionsSubject.send(.deactivateAccount)
+                case .bugReportPreflight:
+                    actionsSubject.send(.bugReportPreflight)
                 }
             }
             .store(in: &cancellables)

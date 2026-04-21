@@ -113,6 +113,8 @@ class SettingsFlowCoordinator: FlowCoordinatorProtocol {
                     presentDeveloperOptions()
                 case .deactivateAccount:
                     presentDeactivateAccount()
+                case .bugReportPreflight:
+                    presentBugReportPreflight()
                 }
             }
             .store(in: &cancellables)
@@ -225,7 +227,7 @@ class SettingsFlowCoordinator: FlowCoordinatorProtocol {
     private func presentLegalInformationScreen() {
         navigationStackCoordinator.push(LegalInformationScreenCoordinator(appSettings: flowParameters.appSettings))
     }
-    
+
     private func presentBlockedUsersScreen() {
         let coordinator = BlockedUsersScreenCoordinator(parameters: .init(hideProfiles: flowParameters.appSettings.hideIgnoredUserProfiles,
                                                                           userSession: flowParameters.userSession,
@@ -300,5 +302,16 @@ class SettingsFlowCoordinator: FlowCoordinatorProtocol {
                                                                 appSettings: flowParameters.appSettings,
                                                                 continuation: continuation)
         accountSettingsPresenter?.start()
+    }
+
+    // MARK: Bug Report Preflight
+
+    private func presentBugReportPreflight() {
+        let sessionInfoProvider = ClientSessionInfoProvider(clientProxy: flowParameters.userSession.clientProxy)
+        let diagnosticsProvider = SystemDiagnosticsProvider(sessionInfoProvider: sessionInfoProvider)
+        let coordinator = BugReportPreflightScreenCoordinator(parameters: .init(diagnosticsProvider: diagnosticsProvider,
+                                                                                userIndicatorController: flowParameters.userIndicatorController))
+        coordinator.start()
+        navigationStackCoordinator.push(coordinator)
     }
 }
